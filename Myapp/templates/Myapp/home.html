@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Myapp/style.css' %}">
+    <title>Employee Management System</title>
+</head>
+<body>
+    <h2>Welcome to Employee Management System</h2>
+    <div class="home-button-container">
+      <button onclick="location.href='{% url 'add_employee' %}'">Add Employee</button>
+      <button onclick="location.href='{% url 'display_employee' %}'"> Display Employee</button>
+    </div>
+</body>
+</html>

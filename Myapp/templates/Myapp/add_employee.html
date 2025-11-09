@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'Myapp/style.css' %}">
+    <title>Add Employee</title>
+</head>
+
+<body>
+    <h2>Add Employee Form</h2>
+
+   
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="first_name">First Name:</label>
+        <input type="text" name="first_name" required pattern="[A-Za-z]+" title="Please enter letters only"><br>
+
+        <label for="last_name">Last Name:</label>
+        <input type="text" name="last_name" required pattern="[A-Za-z]+" title="Please enter letters only"><br>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" required pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$" title="please enter email"><br>
+
+        <label for="phone">Phone:</label>
+        <input type="text" name="phone" required pattern="[0-9]{10}" maxlength="10" title="Please enter a 10-digit phone number"><br>
+
+        <label for="city">City:</label>
+        <input type="text" name="city" required pattern="[A-Za-z\s]+" title="Please enter letters only"><br>
+
+        <label for="address">Address:</label>
+        <input type="text" name="address" required title="Please enter address"><br>
+
+        <label for="department">Department:</label>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option value="HR">Human Resources</option>
+            <option value="IT">Information Technology</option>
+            <option value="FIN">Finance</option>
+        </select><br><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" name="dob"><br>
+        
+        <label for="date_joined">Date Joined:</label>
+        <input type="date" name="date_joined"><br>
+
+        <button type="submit">Add Employee</button>
+    </form>
+     <button onclick="location.href='{% url 'home' %}'">Back</button>
+</body>
+
+</html>

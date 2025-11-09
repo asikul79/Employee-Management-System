@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete employee</title>
+    <link rel="stylesheet" href="{% static 'Myapp/style.css' %}">
+</head>
+<body>
+    <h2>Delete employee</h2>
+    <p>Are you sure you want to delete employee:
+        <strong>{{ employee.id }}-{{ employee.first_name }} {{ employee.last_name }}</strong>
+    </p>
+    <form method="POST">
+      {% csrf_token %}
+      <button type="submit">yes,Delete </button>
+    </form>
+    <button onclick="location.href='{% url 'home' %}'">Back</button>
+</body>
+</html>
